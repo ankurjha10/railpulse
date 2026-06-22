@@ -154,12 +154,12 @@ For this project, we will use a **Modular Monolith** approach that can be *gradu
 ```
                         ┌─────────────────────────────────────────────┐
                         │           CLIENT LAYER                      │
-                        │   ┌─────────────┐    ┌─────────────────┐   │
-                        │   │  React Web  │    │  Mobile (PWA)   │   │
-                        │   │  App (3000) │    │                 │   │
-                        └───┴──────┬──────┴────┴────────┬────────┘───┘
-                                   │  HTTP/REST           │ WebSocket
-                                   ▼                      ▼
+                        │   ┌─────────────┐    ┌─────────────────┐    │
+                        │   │  React Web  │    │  Mobile (PWA)   │    │
+                        │   │  App (3000) │    │                 │    │
+                        └───┴──────┬──────┴────┴────────┬────────┘────┘
+                                   │  HTTP/REST         │ WebSocket
+                                   ▼                    ▼
                         ┌─────────────────────────────────────────────┐
                         │              NGINX (Reverse Proxy)          │
                         │         Load Balancing / SSL Termination    │
@@ -168,35 +168,35 @@ For this project, we will use a **Modular Monolith** approach that can be *gradu
                         ┌──────────────────────▼──────────────────────┐
                         │           SPRING BOOT APPLICATION (8080)    │
                         │                                             │
-                        │  ┌───────────┐  ┌───────────┐  ┌────────┐ │
-                        │  │   Auth    │  │   Train   │  │Station │ │
-                        │  │  Module   │  │  Module   │  │ Module │ │
-                        │  └───────────┘  └─────┬─────┘  └────────┘ │
+                        │  ┌───────────┐  ┌───────────┐  ┌────────┐   │
+                        │  │   Auth    │  │   Train   │  │Station │   │
+                        │  │  Module   │  │  Module   │  │ Module │   │
+                        │  └───────────┘  └─────┬─────┘  └────────┘   │
                         │                        │                    │
-                        │  ┌───────────┐  ┌─────▼─────┐  ┌────────┐ │
-                        │  │  Notif.   │  │ LiveStatus│  │Analyt. │ │
-                        │  │  Module   │  │  Module   │  │ Module │ │
-                        │  └─────┬─────┘  └─────┬─────┘  └────────┘ │
+                        │  ┌───────────┐  ┌─────▼─────┐  ┌────────┐   │
+                        │  │  Notif.   │  │ LiveStatus│  │Analyt. │   │
+                        │  │  Module   │  │  Module   │  │ Module │   │
+                        │  └─────┬─────┘  └─────┬─────┘  └────────┘   │
                         │        │               │                    │
-                        │  ┌─────▼───────────────▼──────────────┐   │
-                        │  │   WebSocket Handler (STOMP/SockJS)  │   │
-                        │  └─────────────────────────────────────┘   │
-                        └──────┬───────────────┬─────────────┬───────┘
+                        │  ┌─────▼───────────────▼──────────────┐     │
+                        │  │   WebSocket Handler (STOMP/SockJS)  │    │
+                        │  └─────────────────────────────────────┘    │
+                        └──────┬───────────────┬─────────────┬────────┘
                                │               │             │
-               ┌───────────────▼──┐   ┌────────▼──┐  ┌──────▼───────┐
-               │   PostgreSQL     │   │   Redis   │  │    Kafka     │
-               │   (Port 5432)    │   │ (Port 6379│  │ (Port 9092)  │
-               │                  │   │           │  │              │
-               │  • users         │   │ • Cache   │  │ Topics:      │
-               │  • trains        │   │   Train   │  │ • location   │
-               │  • stations      │   │   Data    │  │   -updates   │
-               │  • routes        │   │ • Session │  │ • delay      │
-               │  • schedules     │   │   Tokens  │  │   -events    │
-               │  • delay_history │   │ • Rate    │  │ • notif      │
-               │  • train_locs    │   │   Limits  │  │   -events    │
-               │  • notifications │   │ • Live    │  │              │
-               │  • favorites     │   │   Status  │  │ Consumers:   │
-               └──────────────────┘   └───────────┘  │ • WebSocket  │
+               ┌───────────────▼──┐   ┌────────▼──┐   ┌──────▼───────┐
+               │   PostgreSQL     │   │   Redis   │   │    Kafka     │
+               │   (Port 5432)    │   │ (Port 6379│   │ (Port 9092)  │
+               │                  │   │           │   │              │
+               │  • users         │   │ • Cache   │   │ Topics:      │
+               │  • trains        │   │   Train   │   │ • location   │
+               │  • stations      │   │   Data    │   │   -updates   │
+               │  • routes        │   │ • Session │   │ • delay      │
+               │  • schedules     │   │   Tokens  │   │   -events    │
+               │  • delay_history │   │ • Rate    │   │ • notif      │
+               │  • train_locs    │   │   Limits  │   │   -events    │
+               │  • notifications │   │ • Live    │   │              │
+               │  • favorites     │   │   Status  │   │ Consumers:   │
+               └──────────────────┘   └───────────┘   │ • WebSocket  │
                                                       │ • Notif Svc  │
                                                       └──────┬───────┘
                                                              │
